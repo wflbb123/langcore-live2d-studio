@@ -466,6 +466,15 @@ export async function handleGitHubRef(
 export default {
   async fetch(request: Request, env: PresenceEnv): Promise<Response> {
     const url = new URL(request.url);
+    if (url.pathname === '/api/health') {
+      if (request.method !== 'GET' && request.method !== 'HEAD') {
+        return new Response(null, { status: 405, headers: { ...JSON_HEADERS, allow: 'GET, HEAD' } });
+      }
+      console.info('Studio Worker health check');
+      return request.method === 'HEAD'
+        ? new Response(null, { status: 200, headers: JSON_HEADERS })
+        : Response.json({ ok: true, service: 'langcore-live2d-studio' }, { headers: JSON_HEADERS });
+    }
     if (url.pathname === '/api/presence') {
       if (request.method !== 'GET' && request.method !== 'POST') {
         return new Response(null, { status: 405, headers: JSON_HEADERS });
