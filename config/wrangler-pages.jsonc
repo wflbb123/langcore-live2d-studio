@@ -1,0 +1,14 @@
+{
+  "name": "langcore-live2d-studio-wflbb123",
+  "compatibility_date": "2026-12-09",
+  "pages_build_output_dir": "../dist",
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "PRESENCE",
+        "class_name": "PresenceRoom",
+        "script_name": "langcore-live2d-studio-v2"
+      }
+    ]
+  }
+}
