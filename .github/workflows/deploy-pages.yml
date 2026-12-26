@@ -97,14 +97,17 @@ jobs:
       - name: Limit Pages Functions to API requests
         run: printf '%s\n' '{"version":1,"include":["/api/*"],"exclude":[]}' > dist/_routes.json
 
+      - name: Prepare Pages config at repository root
+        run: |
+          node --input-type=module -e "import fs from 'node:fs'; const c=JSON.parse(fs.readFileSync('config/wrangler-pages.jsonc','utf8')); c.pages_build_output_dir='./dist'; fs.writeFileSync('wrangler.jsonc',JSON.stringify(c,null,2)+'\\n');"
+
       - name: Deploy to Cloudflare Pages
         uses: cloudflare/wrangler-action@v4
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           command: |
-            pages project create langcore-live2d-studio-wflbb123 --production-branch main
-            pages deploy dist --project-name langcore-live2d-studio-wflbb123 --branch main --config config/wrangler-pages.jsonc
+            pages deploy dist --project-name langcore-live2d-studio-wflbb123 --branch main
 
       - name: Check Pages production URL
         run: |
